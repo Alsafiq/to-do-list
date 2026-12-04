@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Tugas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <h1>Daftar Tugas</h1>
+        </header>
+
+        <section class="lembar">
+            <form id="todo-form" class="todo-form" novalidate>
+                <input type="text" id="todo-input" placeholder="Apa yang perlu dikerjakan?" aria-label="Tugas baru" autocomplete="off">
+                <input type="date" id="date-input" aria-label="Tenggat waktu (opsional)">
+                <button type="submit" id="add-button">Tambah</button>
+            </form>
+
+            <p id="error-message" class="error-message" role="alert" hidden></p>
+
+            <div class="filter-bar">
+                <input type="text" id="filter-input" placeholder="Cari tugas..." aria-label="Cari tugas" autocomplete="off">
+                <button type="button" id="filter-button">Cari</button>
+                <button type="button" id="clear-button">Hapus Semua</button>
+            </div>
+
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tugas</th>
+                            <th scope="col">Tenggat</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todo-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

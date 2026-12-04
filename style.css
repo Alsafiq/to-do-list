@@ -1,0 +1,218 @@
+:root {
+    --biru: #2338d9;
+    --biru-tua: #1a2aa8;
+    --kertas: #f7f9ff;
+    --tinta: #10152e;
+    --garis: #d5dbf5;
+    --sorot: #ffd84a;
+    --bahaya: #c8233f;
+    --redup: #6b7194;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1.25rem, 5vw, 3.5rem) 1rem;
+    background: var(--biru);
+    color: var(--tinta);
+    font-family: Figtree, system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.app {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    margin: 0;
+    color: #fff;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.lembar {
+    padding: 1.25rem;
+    background: var(--kertas);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--biru-tua);
+}
+
+/* Form tambah & filter */
+.todo-form,
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-bar {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--garis);
+}
+
+input[type="text"],
+input[type="date"] {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid var(--tinta);
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+    color: var(--tinta);
+}
+
+#todo-input {
+    flex: 3 1 14rem;
+}
+
+input[type="date"] {
+    flex: 1 1 9rem;
+}
+
+input.invalid {
+    border-color: var(--bahaya);
+}
+
+button {
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--tinta);
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+    font-weight: 600;
+    color: var(--tinta);
+    cursor: pointer;
+}
+
+#add-button {
+    background: var(--sorot);
+}
+
+#add-button:hover {
+    background: #ffe37a;
+}
+
+button:hover {
+    background: var(--garis);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#clear-button {
+    border-color: var(--bahaya);
+    color: var(--bahaya);
+}
+
+#clear-button:hover {
+    background: var(--bahaya);
+    color: #fff;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--biru);
+    outline-offset: 2px;
+}
+
+.error-message {
+    margin: 0.6rem 0 0;
+    font-weight: 500;
+    color: var(--bahaya);
+}
+
+/* Tabel */
+.tabel-wrap {
+    margin-top: 1.25rem;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 2px solid var(--tinta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+td {
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid var(--garis);
+    vertical-align: middle;
+}
+
+.task-text {
+    min-width: 8rem;
+    overflow-wrap: anywhere;
+}
+
+.task-text.done {
+    text-decoration: line-through;
+    color: var(--redup);
+}
+
+.tanggal {
+    white-space: nowrap;
+    color: var(--redup);
+}
+
+td.status {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td.status.selesai {
+    color: var(--biru);
+}
+
+td.aksi {
+    white-space: nowrap;
+}
+
+.done-btn,
+.delete-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+}
+
+.delete-btn {
+    margin-left: 0.35rem;
+    border-color: transparent;
+    background: none;
+    color: var(--bahaya);
+}
+
+.delete-btn:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+td.kosong {
+    padding: 1.75rem 0.5rem;
+    color: var(--redup);
+    text-align: center;
+}
